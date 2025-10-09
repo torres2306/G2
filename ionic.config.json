@@ -1,0 +1,7 @@
+{
+  "name": "G2",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
