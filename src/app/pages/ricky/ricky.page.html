@@ -1,0 +1,40 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button>
+        <ion-back-button color="success" defaultHref="/home"></ion-back-button>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title>ricky</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="cargar()" [disabled]="loading">Cargar</ion-button>
+      <ion-button (click)="toggleVerMuertos()">{{ showDead ? 'Ver vivos' : 'Ver muertos' }}</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">ricky</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="cards">
+    <ng-container *ngFor="let c of characters">
+      <ion-card [class.dead]="c.dead" *ngIf="(showDead ? c.dead : !c.dead)">
+        <ion-card-content>
+          <div class="card-row">
+            <ion-img class="avatar" [src]="c.image" alt="{{c.name}}"></ion-img>
+            <div class="name">{{ c.name }}</div>
+            <div class="actions">
+              <ion-button color="danger" size="small" (click)="matar(c)">Matar</ion-button>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ng-container>
+  </div>
+</ion-content>

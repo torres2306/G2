@@ -1,0 +1,19 @@
+<ion-header translucent="true">
+  <ion-toolbar>
+    <ion-title>Muertos listd</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="clearAll()">Limpiar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item *ngFor="let d of dead">
+      <ion-img slot="start" [src]="d.image" style="width:48px;height:48px;border-radius:6px;"></ion-img>
+      <ion-label>{{ d.name }}</ion-label>
+      <ion-button slot="end" color="success" (click)="resucitar(d.id)">Resucitar</ion-button>
+    </ion-item>
+    <div *ngIf="dead.length === 0" class="empty">No hay personajes muertos guardados.</div>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+
+    <ion-button slot="start">
+      <ion-back-button color="succes" defaultHref="/home"></ion-back-button>
+    </ion-button>
+
+    <ion-title>ToDo</ion-title>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content [fullscreen]="true">
+ 
+  <ion-grid>
+    <ion-row>
+          <ion-input placeholder="Agregar tarea" [(ngModel)]="tarea"></ion-input>
+    </ion-row>
+
+    <ion-row>
+        <ion-button (click)="agregarTarea()" expand="block">Agregar</ion-button>
+    </ion-row>
+  </ion-grid>
+
+  <ion-list>
+
+    <ion-item *ngFor="let t of listadoTareas; let i = index">
+      <ion-label>{{ t }}</ion-label>
+    </ion-item>
+
+  </ion-list>
+
+    
+    
+  
+</ion-content>
